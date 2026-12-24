@@ -8597,9 +8597,9 @@ $('#casaUI').onclick=e=>{const b=e.target.closest('[data-u]');if(b&&!b.disabled)
 /* ===== v6.0 · bairro novo (motor N3): a rua nova chama as regras de sempre ===== */
 const BN={quer:true,last:null,hk:null,mont:false};try{BN.quer=localStorage.getItem('vdb_bairro')!=='0'}catch(e){}
 let N_PT=null;
-const bnQuer=()=>window.N3&&BN.quer&&!BN.falhou&&R3.ok&&S&&S.vivo&&S.idade>=1&&!$('#telaInicio').classList.contains('on')&&!$('#telaFim').classList.contains('on');
+const bnQuer=()=>window.N3&&BN.quer&&!BN.falhou&&R3.ok&&S&&S.vivo&&S.idade>=0&&!$('#telaInicio').classList.contains('on')&&!$('#telaFim').classList.contains('on');
 const bnOn=()=>!!(window.N3&&N3.on);
-function bnBotao(){const b=$('#bBairro');if(!b)return;b.hidden=!(window.N3&&R3.ok&&S&&S.idade>=1)||BN.falhou;b.textContent=BN.quer?'Cidade':'Morro';b.title=BN.quer?'Ver a cidade antiga, de cima':'Ir pro bairro novo'}
+function bnBotao(){const b=$('#bBairro');if(!b)return;b.hidden=!(window.N3&&R3.ok&&S&&S.idade>=0)||BN.falhou;b.textContent=BN.quer?'Cidade':'Morro';b.title=BN.quer?'Ver a cidade antiga, de cima':'Ir pro bairro novo'}
 function bnLiga(v){BN.quer=v;try{localStorage.setItem('vdb_bairro',v?'1':'0')}catch(e){}som('clique');if(v&&CASA.on)casaSai();bnBotao()}
 /* decide a cada quadro quem desenha a rua */
 function bnQuadro(dt){const q=bnQuer();if(q&&!BN.mont&&N3.REAL&&(!(N3.REAL.pronto||N3.REAL.falhou)||!(N3.FROTA.pronto||N3.FROTA.falhou))){const e=$('#n3carrega'),p=N3.REAL.pronto||N3.REAL.falhou;e.hidden=false;e.textContent=p?`Ligando os motores… ${Math.round(N3.FROTA.prog*100)}%`:`Chamando a galera do morro… ${Math.round(N3.REAL.prog*100)}%`;return false}
